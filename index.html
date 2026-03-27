@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lilo Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #eeede9;
+    --bg-info: #e6f1fb;
+    --bg-warning: #faeeda;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --text-info: #185fa5;
+    --text-warning: #854f0b;
+    --border-light: rgba(0,0,0,0.1);
+    --border-mid: rgba(0,0,0,0.18);
+    --border-info: rgba(24,95,165,0.25);
+    --border-warning: rgba(133,79,11,0.25);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #272724;
+      --bg-tertiary: #2e2e2b;
+      --bg-info: #042c53;
+      --bg-warning: #412402;
+      --text-primary: #f0efe9;
+      --text-secondary: #b4b2a9;
+      --text-tertiary: #888780;
+      --text-info: #85b7eb;
+      --text-warning: #fac775;
+      --border-light: rgba(255,255,255,0.1);
+      --border-mid: rgba(255,255,255,0.18);
+      --border-info: rgba(133,183,235,0.25);
+      --border-warning: rgba(250,199,117,0.25);
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  /* --- Lock screen --- */
+  #lock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    gap: 1rem;
+  }
+
+  .lock-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lock-title {
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .lock-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  .lock-card input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .lock-card input[type="password"]:focus {
+    border-color: var(--text-tertiary);
+  }
+
+  .lock-card button {
+    width: 100%;
+    padding: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .lock-card button:hover { background: var(--bg-secondary); }
+  .lock-card button:active { transform: scale(0.98); }
+
+  .lock-error {
+    font-size: 12px;
+    color: #a32d2d;
+    text-align: center;
+    min-height: 16px;
+  }
+
+  /* --- Guide --- */
+  #guide { display: none; max-width: 600px; margin: 0 auto; }
+
+  .hero {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border-light);
+    padding: 1.5rem 1.5rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .car-name { font-size: 26px; font-weight: 500; letter-spacing: -0.5px; }
+  .car-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+  .address-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-mid);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .code-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+
+  .code-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-mid);
+    border-radius: var(--radius-md);
+    padding: 3px 10px;
+  }
+
+  .section { margin-bottom: 0.75rem; }
+
+  .section-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.9rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 0.5px solid transparent;
+    transition: background 0.15s;
+  }
+
+  .section-header:hover { background: var(--bg-secondary); }
+  .section-header.open { border-bottom-color: var(--border-light); }
+
+  .section-icon {
+    font-size: 15px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+  }
+
+  .section-title { font-size: 14px; font-weight: 500; flex: 1; }
+  .chevron { font-size: 11px; color: var(--text-tertiary); transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .section-body { display: none; padding: 1rem 1.25rem; }
+  .section-body.open { display: block; }
+
+  .step { display: flex; gap: 10px; margin-bottom: 0.75rem; font-size: 13.5px; line-height: 1.55; color: var(--text-secondary); }
+  .step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    border: 0.5px solid var(--border-mid);
+    font-size: 10px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+    color: var(--text-primary);
+  }
+
+  .step-text { flex: 1; }
+
+  .tip { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 0.6rem; }
+  .tip:last-child { margin-bottom: 0; }
+  .tip strong { font-weight: 500; color: var(--text-primary); }
+
+  .warn-box {
+    background: var(--bg-warning);
+    border: 0.5px solid var(--border-warning);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-warning);
+    margin-bottom: 0.75rem;
+  }
+
+  .info-box {
+    background: var(--bg-info);
+    border: 0.5px solid var(--border-info);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-info);
+    margin-bottom: 0.75rem;
+  }
+
+  .divider { height: 0.5px; background: var(--border-light); margin: 0.75rem 0; }
+  .mono { font-family: 'DM Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- Lock screen -->
+<div id="lock">
+  <div class="lock-card">
+    <div class="lock-title">🚗 Lilo Guide</div>
+    <div class="lock-sub">Enter the password to continue</div>
+    <input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter') unlock()" autofocus />
+    <button onclick="unlock()">Unlock →</button>
+    <div class="lock-error" id="err"></div>
+  </div>
+</div>
+
+<!-- Guide content -->
+<div id="guide">
+  <div style="max-width:600px; margin: 0 auto;">
+
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="car-name">Lilo 🚗</div>
+          <div class="car-sub">Your guide to borrowing the car</div>
+        </div>
+
+      </div>
+      <div class="code-badge">
+        Garage code: <span class="code-val">7852 + Enter</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header open" onclick="toggle(this)">
+          <div class="section-icon">🚪</div>
+          <div class="section-title">Getting out of the garage</div>
+          <div class="chevron open">▼</div>
+        </div>
+        <div class="section-body open">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Keys are left on top of the car.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Take it very slow — neighbors' cars are close on both sides.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Once on the sidewalk, take the driveway at an angle — the hitch in the back can scrape the ground if you go straight.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Close the garage using the opener near the roof mirror on the dash, or the button between the garage door and trash bins.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header" onclick="toggle(this)">
+          <div class="section-icon">🚲</div>
+          <div class="section-title">Mounting bikes</div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="section-body">
+          <div class="tip">You can use the <strong>roof</strong> or the <strong>back rack</strong>. Remove anything that could fall off on the road.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Back rack steps (repeat for each bike):</strong></div>
+          <div class="step"><div class="step-num">1</div><div class="step-text">Make sure both wheels are fully seated in the tray — especially mountain bike tires.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">When clamping the front wheel, the clamp should go past the top peak of the tire but not touch the frame or brake hoses.</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">Use your weight to push or pull the clamp down onto the tire, then strap the rear wheel.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Shake the bike to confirm nothing is loose.</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-text">For a second bike: make sure handlebars and saddles don't rub against each other.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header" onclick="toggle(this)">
+          <div class="section-icon">🔒</div>
+          <div class="section-title">Bike locks (Kuat)</div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="section-body">
+          <div class="tip"><strong>To lock:</strong> Pull out the built-in cable lock from under one of the trays and push the pin into the slot in the center of the furthest tray. It should click. If not, use the Kuat key (on the car keyring) to turn it to locked, then push the pin in.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>To unlock:</strong> Use the Kuat key and push the cable back into the slot under the tray.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header" onclick="toggle(this)">
+          <div class="section-icon">🛞</div>
+          <div class="section-title">Driving Lilo</div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="section-body">
+          <div class="step"><div class="step-num">1</div><div class="step-text">Push to start — key must be with you.</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text">Use the PRNDL to the right of the steering wheel. Park is a separate button.</div></div>
+          <div class="warn-box">On long steep climbs: get in the right lane and take it easy. Lots of weight + hills puts wear on the hybrid battery.</div>
+          <div class="step"><div class="step-num">3</div><div class="step-text">She drives like a dream but isn't the strongest — be patient on hills.</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-text">Offroading: go slow and watch for steep driveways because of the hitch.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header" onclick="toggle(this)">
+          <div class="section-icon">🏠</div>
+          <div class="section-title">Returning the car</div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="section-body">
+          <div class="info-box">Getting back into the garage is tricky — when you know you're heading back, pull over in front of 1337 Page and I'll park it.</div>
+          <div class="tip"><strong>Watch out</strong> for cyclists on Page St.</div>
+          <div class="tip">If you have bikes, <strong>don't lean them against the plants.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-card">
+        <div class="section-header" onclick="toggle(this)">
+          <div class="section-icon">📋</div>
+          <div class="section-title">Good to know</div>
+          <div class="chevron">▼</div>
+        </div>
+        <div class="section-body">
+          <div class="tip"><strong>Dash mirror:</strong> Just a reminder to the driver that bikes are on the roof — that's why the garage opener is right next to it. If the sun hits it awkwardly, just reposition it.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Dead key battery:</strong> There's an analog key hidden inside the fob. Slide the switch at the bottom and pull out the keyring. Once inside the car, slide the whole fob into the slot below the PRNDL.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Bluetooth:</strong> Connect to <span class="mono">UGREEN</span>. Phone chargers are on the passenger side below the glovebox. Magsafe charger already plugged in.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>EZPass:</strong> Inside the glovebox. Remember to update the number of drivers.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Jump starter:</strong> In the glovebox. Car battery is in the trunk, hidden on the right side.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Documents:</strong> Car registration and AAA card in the glovebox (or center console).</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Bike tools & pump:</strong> In the trunk or inside the trunk well + left well.</div>
+          <div class="divider"></div>
+          <div class="tip"><strong>Security:</strong> Use the trunk cover in busy areas. No bags left visible in the car.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function unlock() {
+    const val = document.getElementById('pw').value;
+    if (val === 'pastries') {
+      document.getElementById('lock').style.display = 'none';
+      document.getElementById('guide').style.display = 'block';
+    } else {
+      document.getElementById('err').textContent = 'Incorrect password, try again.';
+      document.getElementById('pw').value = '';
+      document.getElementById('pw').focus();
+    }
+  }
+
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
