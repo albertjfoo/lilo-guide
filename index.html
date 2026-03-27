@@ -266,8 +266,8 @@
 <!-- Lock screen -->
 <div id="lock">
   <div class="lock-card">
-    <div class="lock-title">🚗 Lilo Guide</div>
-    <div class="lock-sub">Enter the password to continue</div>
+    <div class="lock-title">Hey there, my name is Lilo 🚗</div>
+    <div class="lock-sub">Before we get to know each other, what's the password?</div>
     <input type="password" id="pw" placeholder="Password" onkeydown="if(event.key==='Enter') unlock()" autofocus />
     <button onclick="unlock()">Unlock →</button>
     <div class="lock-error" id="err"></div>
@@ -275,6 +275,42 @@
 </div>
 
 <!-- Guide content -->
+<!-- PNS check screen -->
+<div id="pns-check" style="display:none;">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;gap:1rem;">
+    <div class="lock-card" style="text-align:center;">
+      <div style="font-size:28px;">🚴</div>
+      <div class="lock-title" style="margin-top:0.5rem;">One more thing</div>
+      <div class="lock-sub">Do you wear Pas Normal Studios?</div>
+      <div style="display:flex;gap:10px;margin-top:0.5rem;">
+        <button style="flex:1;" onclick="document.getElementById('pns-check').style.display='none';document.getElementById('rejected').style.display='block';">Yes 🙌</button>
+        <button style="flex:1;" onclick="showThankGod()">No</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Thank god transition screen -->
+<div id="thankgod" style="display:none;position:fixed;inset:0;background:var(--bg-tertiary);z-index:100;display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;">
+  <div id="thankgod-text" style="text-align:center;opacity:0;transform:scale(0.85);transition:opacity 0.4s ease,transform 0.4s ease;">
+    <div style="font-size:52px;">🚗💨</div>
+    <div style="font-size:24px;font-weight:500;margin-top:0.75rem;color:var(--text-primary);">Lilo approves.</div>
+    <div style="font-size:15px;color:var(--text-secondary);margin-top:0.4rem;">Nice to meet you!</div>
+  </div>
+</div>
+
+<!-- Rejection screen -->
+<div id="rejected" style="display:none;">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;">
+    <div class="lock-card" style="text-align:center;gap:0.75rem;">
+      <div style="font-size:48px;">🚙</div>
+      <div class="lock-title">Lilo says no.</div>
+      <div class="lock-sub" style="line-height:1.6;">She's a car with standards. Lilo refuses to be seen with anyone wearing Pas Normal Studios — her reputation, her rules.</div>
+      <div style="font-size:12px;color:var(--text-tertiary);margin-top:0.5rem;">— Lilo 🚫</div>
+    </div>
+  </div>
+</div>
+
 <div id="guide">
   <div style="max-width:600px; margin: 0 auto;">
 
@@ -405,15 +441,45 @@
 </div>
 
 <script>
+  function showThankGod() {
+    document.getElementById('pns-check').style.display = 'none';
+    const tg = document.getElementById('thankgod');
+    tg.style.display = 'flex';
+    setTimeout(() => {
+      const txt = document.getElementById('thankgod-text');
+      txt.style.opacity = '1';
+      txt.style.transform = 'scale(1)';
+    }, 50);
+    setTimeout(() => {
+      const txt = document.getElementById('thankgod-text');
+      txt.style.opacity = '0';
+      txt.style.transform = 'scale(1.05)';
+    }, 1800);
+    setTimeout(() => {
+      tg.style.display = 'none';
+      document.getElementById('guide').style.display = 'block';
+      window.scrollTo(0, 0);
+    }, 2300);
+  }
+
   function unlock() {
     const val = document.getElementById('pw').value;
     if (val === 'pastries') {
       document.getElementById('lock').style.display = 'none';
-      document.getElementById('guide').style.display = 'block';
+      document.getElementById('pns-check').style.display = 'block';
     } else {
       document.getElementById('err').textContent = 'Incorrect password, try again.';
       document.getElementById('pw').value = '';
       document.getElementById('pw').focus();
+    }
+  }
+
+  function pnsAnswer(yes) {
+    document.getElementById('pns-check').style.display = 'none';
+    if (yes) {
+      document.getElementById('rejected').style.display = 'block';
+    } else {
+      document.getElementById('guide').style.display = 'block';
     }
   }
 
